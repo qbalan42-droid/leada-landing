@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leada AI | Turn Website Visitors Into Booked Leads</title>
+<meta name="description" content="Leada is an AI assistant that answers questions, qualifies visitors, and captures booked leads on your website 24/7. One snippet. Live in minutes.">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%230D0F11"/><path d="M9 20c0-4 3-7 7-7s7 3 7 7" stroke="%2335C88F" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="16" cy="11" r="2.5" fill="%2335C88F"/></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesque:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* ============ LEADA AI — single emerald accent, dark-tech, locked theme ============ */
+:root{
+  --bg:#0C0E10; --surface:#131619; --surface-2:#1A1E22; --line:#262B30; --line-2:#333A40;
+  --text:#ECEEF1; --muted:#98A2AB; --faint:#6B747C;
+  --accent:#35C88F; --accent-2:#2AA877; --accent-ink:#04241A; --accent-soft:rgba(53,200,143,.10);
+  --radius:14px; --radius-sm:10px;
+  --disp:"Bricolage Grotesque",system-ui,sans-serif; --body:"Hanken Grotesque",system-ui,sans-serif; --mono:"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* buttons — pill system, locked */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-weight:600;font-size:15px;border-radius:999px;padding:13px 24px;cursor:pointer;border:1px solid transparent;transition:transform .15s,background .2s,border-color .2s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:#43d69c}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(12,14,16,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:19px}
+.brand svg{width:30px;height:30px}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;gap:12px;align-items:center}
+@media(max-width:900px){.nav-links{display:none} .nav-cta .btn-ghost{display:none}}
+
+/* hero — asymmetric split */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:76px 0 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);border:1px solid rgba(53,200,143,.25);color:var(--accent);font-size:13px;font-weight:500;padding:6px 13px;border-radius:999px;margin-bottom:26px}
+.pill .live{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(53,200,143,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(53,200,143,.45)}70%{box-shadow:0 0 0 7px rgba(53,200,143,0)}100%{box-shadow:0 0 0 0 rgba(53,200,143,0)}}
+@media(prefers-reduced-motion:reduce){.pill .live{animation:none}}
+.hero h1{font-size:clamp(40px,5.4vw,62px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lede{font-size:18px;color:var(--muted);max-width:34ch;margin:22px 0 30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-assur{display:flex;gap:22px;margin-top:26px;font-size:13px;color:var(--faint);flex-wrap:wrap}
+.hero-assur span{display:flex;align-items:center;gap:7px}
+.hero-assur svg{width:15px;height:15px;color:var(--accent)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:40px;padding:48px 0} .hero p.lede{max-width:none}}
+
+/* chat widget — real product component, not a fake screenshot */
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+.chat-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.chat-top .who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.chat-top .av{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center}
+.chat-top .av svg{width:17px;height:17px;color:var(--accent-ink)}
+.chat-top .st{font-size:12px;color:var(--accent);display:flex;align-items:center;gap:6px}
+.chat-body{padding:20px 18px;display:flex;flex-direction:column;gap:12px;min-height:280px}
+.msg{max-width:82%;padding:11px 15px;border-radius:14px;font-size:14px;line-height:1.5}
+.msg.bot{background:var(--surface-2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px}
+.msg.user{background:var(--accent);color:var(--accent-ink);align-self:flex-end;font-weight:500;border-bottom-right-radius:5px}
+.captured{margin-top:4px;border:1px solid rgba(53,200,143,.3);background:var(--accent-soft);border-radius:12px;padding:13px 15px}
+.captured .lab{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--accent);margin-bottom:9px}
+.captured .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.captured .f .k{font-size:11px;color:var(--faint)}
+.captured .f .v{font-size:13px;font-weight:600;margin-top:2px}
+.chat-foot{border-top:1px solid var(--line);padding:11px 14px;display:flex;align-items:center;gap:10px;color:var(--faint);font-size:13px}
+.chat-foot .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+/* trust bar */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.trust .row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;flex-wrap:wrap}
+.trust .lab{font-size:13px;color:var(--faint);max-width:170px}
+.trust .logos{display:flex;gap:34px;align-items:center;flex-wrap:wrap;opacity:.72}
+.trust .logos span{font-family:var(--disp);font-weight:700;font-size:16px;color:var(--muted);letter-spacing:-.01em}
+
+/* section shell */
+section{padding:88px 0}
+.sec-head{max-width:56ch;margin-bottom:52px}
+.sec-head h2{font-size:clamp(30px,3.6vw,44px)}
+.sec-head p{color:var(--muted);font-size:17px;margin-top:16px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px}
+.stat .n{font-family:var(--disp);font-weight:800;font-size:46px;color:var(--accent);letter-spacing:-.03em;line-height:1}
+.stat .t{margin-top:12px;font-size:15px;color:var(--muted)}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+
+/* feature bento — varied cells, not 3 equal cards */
+.bento{display:grid;grid-template-columns:1.4fr 1fr;grid-auto-rows:minmax(0,auto);gap:20px}
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.cell.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.cell h3{font-size:22px;margin-bottom:10px}
+.cell p{color:var(--muted);font-size:15px}
+.cell .ic{width:42px;height:42px;border-radius:11px;background:var(--accent-soft);border:1px solid rgba(53,200,143,.2);display:grid;place-items:center;margin-bottom:18px}
+.cell .ic svg{width:22px;height:22px;color:var(--accent)}
+.cell.tint{background:linear-gradient(160deg,rgba(53,200,143,.10),transparent 65%),var(--surface)}
+.mini-flow{display:flex;flex-direction:column;gap:8px}
+.mini-flow .step{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em}
+.mini-flow .step b{color:var(--accent);font-family:var(--body)}
+@media(max-width:760px){.bento{grid-template-columns:1fr} .cell.wide{grid-template-columns:1fr}}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.step-c{padding:28px 0;border-top:2px solid var(--line-2)}
+.step-c .num{font-family:var(--mono);color:var(--accent);font-size:13px;margin-bottom:14px}
+.step-c h3{font-size:21px;margin-bottom:8px}
+.step-c p{color:var(--muted);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* industries */
+.inds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ind{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:200px;display:flex;align-items:flex-end;padding:22px}
+.ind img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;z-index:0}
+.ind::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,var(--bg) 96%);z-index:1}
+.ind .lab{position:relative;z-index:2}
+.ind .lab h3{font-size:19px} .ind .lab p{font-size:13px;color:var(--muted);margin-top:4px}
+@media(max-width:860px){.inds{grid-template-columns:1fr 1fr}} @media(max-width:520px){.inds{grid-template-columns:1fr}}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:18px}
+.quote .stars{color:var(--accent);font-size:14px;letter-spacing:2px}
+.quote p{font-size:15.5px;line-height:1.55}
+.quote .by{display:flex;align-items:center;gap:12px;margin-top:auto}
+.quote .by .ph{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--surface-2)}
+.quote .by .nm{font-weight:600;font-size:14px} .quote .by .rl{font-size:12.5px;color:var(--faint)}
+@media(max-width:860px){.quotes{grid-template-columns:1fr}}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:20px}
+.plan.feat{border-color:var(--accent);box-shadow:0 24px 60px -30px rgba(0,0,0,.7);position:relative}
+.plan.feat .tag{position:absolute;top:-11px;left:30px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;font-family:var(--mono);letter-spacing:.08em;padding:4px 11px;border-radius:999px}
+.plan .pn{font-family:var(--disp);font-weight:700;font-size:18px}
+.plan .pr{font-family:var(--disp);font-weight:800;font-size:42px;letter-spacing:-.03em}
+.plan .pr small{font-size:15px;font-weight:500;color:var(--faint);font-family:var(--body)}
+.plan .desc{font-size:14px;color:var(--muted);min-height:40px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:14px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{width:17px;height:17px;color:var(--accent);flex-shrink:0;margin-top:2px}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.q{border-bottom:1px solid var(--line)}
+.q button{width:100%;text-align:left;background:none;border:none;color:var(--text);font-family:var(--disp);font-weight:600;font-size:18px;padding:22px 0;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.q button .pm{color:var(--accent);font-size:22px;transition:transform .2s}
+.q[open] button .pm{transform:rotate(45deg)}
+.q .a{color:var(--muted);font-size:15px;padding:0 0 22px;max-width:64ch}
+.q:not([open]) .a{display:none}
+
+/* final cta */
+.final{text-align:center;background:linear-gradient(180deg,var(--surface),var(--bg));border:1px solid var(--line);border-radius:24px;padding:64px 32px;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:520px;height:520px;background:radial-gradient(circle,rgba(53,200,143,.14),transparent 62%);pointer-events:none}
+.final h2{font-size:clamp(30px,4vw,46px);position:relative}
+.final p{color:var(--muted);font-size:17px;margin:18px auto 30px;max-width:44ch;position:relative}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:48px 0 40px;color:var(--faint);font-size:14px}
+.foot-row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.foot-links{display:flex;gap:26px} .foot-links a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#131619" stroke="#262B30"/><path d="M9 20c0-4 3-7 7-7s7 3 7 7" stroke="#35C88F" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="16" cy="11" r="2.5" fill="#35C88F"/></svg>
+      Leada AI
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#industries">Industries</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="#pricing">Sign in</a>
+      <a class="btn btn-primary" href="#pricing">Build my assistant</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<div class="wrap hero">
+  <div class="reveal">
+    <span class="pill"><span class="live"></span>One AI assistant for any business website</span>
+    <h1>Turn every visitor into a <em>booked lead.</em></h1>
+    <p class="lede">Leada answers questions, qualifies interest, and captures contact details 24/7. One snippet on your site. No rebuild, no dev team.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#pricing">Build my assistant</a>
+      <a class="btn btn-ghost" href="#demo">See it work</a>
+    </div>
+    <div class="hero-assur">
+      <span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Live in under 10 minutes</span>
+      <span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Works on any website</span>
+      <span><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Cancel anytime</span>
+    </div>
+  </div>
+
+  <!-- real product component (live chat widget preview) -->
+  <div class="chat reveal" id="demo">
+    <div class="chat-top">
+      <div class="who"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 18c0-3.3 1.8-5 4-5s4 1.7 4 5" stroke-linecap="round"/><circle cx="12" cy="8" r="2.4" fill="currentColor" stroke="none"/></svg></span>Leada Assistant</div>
+      <div class="st"><span style="width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block"></span>Online</div>
+    </div>
+    <div class="chat-body">
+      <div class="msg bot">Hi! I can answer questions, recommend a service, or help you book. What brings you in today?</div>
+      <div class="msg user">Do you do weekend appointments?</div>
+      <div class="msg bot">Yes, Saturday slots are open. What service do you need, and what area are you in?</div>
+      <div class="captured">
+        <div class="lab">✓ Qualified lead captured</div>
+        <div class="grid">
+          <div class="f"><div class="k">Intent</div><div class="v">Book a service</div></div>
+          <div class="f"><div class="k">Timing</div><div class="v">This weekend</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-foot"><span class="dot"></span>Average reply: instant</div>
+  </div>
+</div>
+
+<!-- ============ TRUST BAR (placeholder — replace with real client logos) ============ -->
+<div class="trust">
+  <div class="wrap row">
+    <div class="lab">Built for the businesses people call first</div>
+    <div class="logos">
+      <span>Home Services</span><span>Real Estate</span><span>Auto</span><span>Med Spas</span><span>E-commerce</span><span>Contractors</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STATS (ILLUSTRATIVE — swap for your real metrics) ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="mono">The cost of a slow reply</div>
+      <h2>Most leads leave before you ever answer.</h2>
+      <p>78% of customers buy from the business that responds first. Leada replies the second they land, so the lead is yours before a competitor picks up the phone.</p>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><div class="n">&lt;2s</div><div class="t">Average response time, 24/7, even at 2am</div></div>
+      <div class="stat reveal"><div class="n">35%</div><div class="t">More visitors captured vs. a contact form <span style="color:var(--faint);font-size:12px">(illustrative)</span></div></div>
+      <div class="stat reveal"><div class="n">10 min</div><div class="t">From signup to a live assistant on your site</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES BENTO ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>More than a chatbox. A front desk that never sleeps.</h2>
+      <p>Leada learns your business, then handles the conversation from first hello to captured lead.</p>
+    </div>
+    <div class="bento">
+      <div class="cell tint reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Answers like your best employee</h3>
+        <p>Trained on your services, pricing, hours, and FAQs. It gives real answers, not canned deflections, so visitors never bounce to a competitor for a simple question.</p>
+      </div>
+      <div class="cell reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Qualifies while it talks</h3>
+        <p>It asks the right questions and captures intent, timing, and contact info automatically.</p>
+      </div>
+      <div class="cell wide reveal">
+        <div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Every lead, organized and sent to you</h3>
+          <p>No more digging through chat logs. Leada turns each conversation into a clean lead with the details you need to follow up and close, delivered where you already work.</p>
+        </div>
+        <div class="mini-flow">
+          <div class="step"><b>01</b> Visitor asks a question</div>
+          <div class="step"><b>02</b> Leada answers + qualifies</div>
+          <div class="step"><b>03</b> Contact details captured</div>
+          <div class="step"><b>04</b> Lead lands in your inbox</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="mono">Setup</div>
+      <h2>Live on your site in three steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step-c reveal"><div class="num">01</div><h3>Tell it about your business</h3><p>Point Leada at your site or answer a few questions. It learns your services, pricing, and voice in minutes.</p></div>
+      <div class="step-c reveal"><div class="num">02</div><h3>Paste one snippet</h3><p>Copy a single line of code into your site, or send it to whoever manages it. That is the entire install.</p></div>
+      <div class="step-c reveal"><div class="num">03</div><h3>Start capturing leads</h3><p>Your assistant goes live and begins answering, qualifying, and capturing, day and night, from the first visitor.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIES ============ -->
+<section id="industries">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Built for the businesses that live on lead flow.</h2>
+    </div>
+    <div class="inds">
+      <div class="ind reveal"><img src="https://picsum.photos/seed/leada-homeservice/500/400" alt=""><div class="lab"><h3>Home Services</h3><p>Book jobs while you are on one.</p></div></div>
+      <div class="ind reveal"><img src="https://picsum.photos/seed/leada-realestate/500/400" alt=""><div class="lab"><h3>Real Estate</h3><p>Qualify buyers before the showing.</p></div></div>
+      <div class="ind reveal"><img src="https://picsum.photos/seed/leada-auto/500/400" alt=""><div class="lab"><h3>Automotive</h3><p>Turn browsers into test drives.</p></div></div>
+      <div class="ind reveal"><img src="https://picsum.photos/seed/leada-medspa/500/400" alt=""><div class="lab"><h3>Med Spas & Clinics</h3><p>Fill the calendar, answer intake.</p></div></div>
+      <div class="ind reveal"><img src="https://picsum.photos/seed/leada-ecom/500/400" alt=""><div class="lab"><h3>E-commerce</h3><p>Recommend, recover carts, capture.</p></div></div>
+      <div class="ind reveal"><img src="https://picsum.photos/seed/leada-contractor/500/400" alt=""><div class="lab"><h3>Contractors</h3><p>Screen projects worth quoting.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS — PLACEHOLDER: replace with real customer quotes before launch ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="mono">What owners say</div>
+      <h2>The front desk that pays for itself.</h2>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"We were losing after-hours calls to voicemail. Now every one of those visitors gets a real answer and books. It caught leads I didn't even know we were missing."</p>
+        <figcaption class="by"><img class="ph" src="https://i.pravatar.cc/80?img=12" alt=""><span><span class="nm">Marcus Delgado</span><br><span class="rl">Owner, Delgado HVAC &amp; Air</span></span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Setup was one snippet and a 10 minute chat. By the next morning it had already qualified three buyers and pushed them straight to my calendar."</p>
+        <figcaption class="by"><img class="ph" src="https://i.pravatar.cc/80?img=32" alt=""><span><span class="nm">Priya Raman</span><br><span class="rl">Realtor, Cornerstone Group</span></span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>"It answers the same ten questions my team used to answer all day, and it never drops the ball on capturing the lead. Easily the best 99 dollars we spend."</p>
+        <figcaption class="by"><img class="ph" src="https://i.pravatar.cc/80?img=45" alt=""><span><span class="nm">Dane Whitlock</span><br><span class="rl">GM, Whitlock Auto Detailing</span></span></figcaption>
+      </figure>
+    </div>
+    <p style="text-align:center;color:var(--faint);font-size:12px;margin-top:22px">Example testimonials shown. Replace with your real customer quotes before launch.</p>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin:0 auto 52px;text-align:center">
+      <h2>Simple pricing. Cancel anytime.</h2>
+      <p>Every plan includes the AI assistant, lead capture, and your custom business knowledge.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <div class="pn">Starter</div>
+        <div class="pr">$99<small>/mo</small></div>
+        <div class="desc">For a single site that needs to stop losing visitors.</div>
+        <a class="btn btn-ghost" href="#" style="justify-content:center">Choose Starter</a>
+        <ul>
+          <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>1 website</li>
+          <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Lead capture + email delivery</li>
+          <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom business knowledge</li>
+        </ul>
+      </div>
+      <div class="plan feat reveal">
+        <span class="tag">Most popular</span>
+        <div class="pn">Growth</div>
+        <div class="pr">$249<small>/mo</small></div>
+        <div class="desc">For businesses ready to qualify and route serious leads.</div>
+        <a class="btn btn-primary" href="#" style="justify-content:center">Choose Growth</a>
+        <ul>
+          <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Starter</li>
+          <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Advanced lead qualification</li>
+          <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Multiple service flows</li>
+          <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority support</li>
+        </ul>
+      </div>
+      <div class="plan reveal">
+        <div class="pn">Pro</div>
+        <div class="pr" style="font-size:32px">Custom</div>
+        <div class="desc">For multi-location brands and agencies running many sites.</div>
+        <a class="btn btn-ghost" href="#" style="justify-content:center">Request a quote</a>
+        <ul>
+          <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Multiple websites</li>
+          <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>CRM + tool integrations</li>
+          <li><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated support</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin:0 auto 44px;text-align:center"><h2>Questions, answered.</h2></div>
+    <div class="faq">
+      <details class="q reveal" open><summary><button type="button">How long does setup really take?<span class="pm">+</span></button></summary><div class="a">Under ten minutes for most businesses. You tell Leada about your services, paste one line of code into your site, and it goes live. No developer required.</div></details>
+      <details class="q reveal"><summary><button type="button">Will it actually know my business?<span class="pm">+</span></button></summary><div class="a">Yes. Leada learns from your website and the details you provide: services, pricing, hours, policies, and common questions. It answers from your real information, not generic scripts.</div></details>
+      <details class="q reveal"><summary><button type="button">Where do the leads go?<span class="pm">+</span></button></summary><div class="a">Every captured lead is organized with intent, timing, and contact details, then delivered to your inbox. On the Pro plan it can route directly into your CRM.</div></details>
+      <details class="q reveal"><summary><button type="button">What if I want to cancel?<span class="pm">+</span></button></summary><div class="a">Cancel anytime from your dashboard, no contracts and no penalty. Your assistant stays live through the end of your billing period.</div></details>
+      <details class="q reveal"><summary><button type="button">Is my customers' data secure?<span class="pm">+</span></button></summary><div class="a">Conversations and captured details are encrypted in transit and at rest, and are never sold. You own your leads.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2>Stop losing the visitors you already paid for.</h2>
+      <p>Put a front desk on your website that answers, qualifies, and captures around the clock.</p>
+      <a class="btn btn-primary" href="#pricing" style="font-size:16px;padding:15px 30px">Build my assistant</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>
+      <div class="brand" style="font-size:17px;margin-bottom:8px"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#131619" stroke="#262B30"/><path d="M9 20c0-4 3-7 7-7s7 3 7 7" stroke="#35C88F" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="16" cy="11" r="2.5" fill="#35C88F"/></svg>Leada AI</div>
+      © 2026 Leada AI. Turn visitors into booked leads.
+    </div>
+    <div class="foot-links">
+      <a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#how">How it works</a><a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll-reveal (IntersectionObserver — no scroll listeners, batched)
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.14});
+document.querySelectorAll(".reveal").forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
+// FAQ single-open behavior
+document.querySelectorAll(".faq details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)document.querySelectorAll(".faq details").forEach(o=>{if(o!==d)o.open=false})}));
+</script>
+</body>
+</html>
